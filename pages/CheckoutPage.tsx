@@ -74,8 +74,8 @@ const CheckoutPage: React.FC = () => {
           </div>
           <h3 className="text-xl font-display font-bold mb-1">SketchUp + V-Ray + D5 Render</h3>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-display font-black">€{FRONT_END_PRICE}</span>
-            <span className="text-gray-500 text-sm line-through">€{FRONT_END_ORIGINAL_PRICE}</span>
+            <span className="text-2xl font-display font-black">﷼{FRONT_END_PRICE}</span>
+            <span className="text-gray-500 text-sm line-through">﷼{FRONT_END_ORIGINAL_PRICE}</span>
             <span className="bg-white/10 text-white text-xs font-bold px-2 py-0.5 rounded-full border border-white/20">91% OFF</span>
           </div>
         </div>
@@ -116,7 +116,7 @@ const CheckoutPage: React.FC = () => {
           </div>
           {emailError && <p className="text-red-500 text-[10px] mb-2 font-bold">Enter a valid email address</p>}
 
-          <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`€${FRONT_END_PRICE}`} />
+          <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`﷼${FRONT_END_PRICE}`} />
 
           <div className="flex items-center justify-center gap-1.5 mt-4 text-[11px] text-gray-500 font-medium text-center">
             🎓 Skill Certificate will be automatically mailed after you complete the course.

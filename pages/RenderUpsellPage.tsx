@@ -56,7 +56,7 @@ const RenderUpsellPage: React.FC = () => {
     if (customerId) {
       setIsProcessingUpSell(true);
       try {
-        await chargeSavedCardUpsell(customerId, `€${FRONT_END_PRICE}`, paymentMethodId);
+        await chargeSavedCardUpsell(customerId, `﷼${FRONT_END_PRICE}`, paymentMethodId);
         handleSuccess();
       } catch (err) {
         console.error("One-click render upsell failed", err);
@@ -86,7 +86,7 @@ const RenderUpsellPage: React.FC = () => {
             <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center mt-4">
               <h4 className="text-red-700 font-bold text-lg mb-2">Are you sure?</h4>
               <p className="text-gray-700 text-sm mb-5">
-                This discount will not be available again. You can still buy later, but at the full regular price (€${FRONT_END_ORIGINAL_PRICE}).
+                This discount will not be available again. You can still buy later, but at the full regular price (﷼${FRONT_END_ORIGINAL_PRICE}).
               </p>
               <div className="space-y-3">
                 <button
@@ -126,7 +126,7 @@ const RenderUpsellPage: React.FC = () => {
         <div className="bg-white rounded-2xl p-6 shadow-2xl border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold text-gray-900">Complete Your Upgrade</h3>
-            <div className="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full">€{FRONT_END_PRICE}</div>
+            <div className="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full">﷼{FRONT_END_PRICE}</div>
           </div>
           <label className="block text-sm font-bold text-gray-900 mb-1.5">Email</label>
           <div className="relative mb-3">
@@ -134,7 +134,7 @@ const RenderUpsellPage: React.FC = () => {
             <input type="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-orange-500 transition-all" />
           </div>
-          <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`€${FRONT_END_PRICE}`} />
+          <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`﷼${FRONT_END_PRICE}`} />
           <button onClick={() => setShowPayment(false)} className="w-full mt-3 py-2 text-center text-gray-400 hover:text-gray-600 text-xs font-medium transition-colors">← Go back</button>
         </div>
       )}
@@ -187,7 +187,7 @@ const RenderUpsellPage: React.FC = () => {
               <li className="flex items-start gap-2"><span className="text-red-400 shrink-0 mt-0.5">•</span>Gray wireframe models no one understands</li>
               <li className="flex items-start gap-2"><span className="text-red-400 shrink-0 mt-0.5">•</span>Clients can't visualize the final look</li>
               <li className="flex items-start gap-2"><span className="text-red-400 shrink-0 mt-0.5">•</span>You lose projects to designers with renders</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 shrink-0 mt-0.5">•</span>Can only charge €200–€500 per project</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 shrink-0 mt-0.5">•</span>Can only charge ﷼200–﷼500 per project</li>
             </ul>
           </div>
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
@@ -196,7 +196,7 @@ const RenderUpsellPage: React.FC = () => {
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 mt-0.5">•</span>Photorealistic images that look like real photos</li>
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 mt-0.5">•</span>Clients get excited and approve instantly</li>
               <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 mt-0.5">•</span>Stand out from every other designer</li>
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 mt-0.5">•</span>Charge €2,000–€5,000+ per project</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0 mt-0.5">•</span>Charge ﷼2,000–﷼5,000+ per project</li>
             </ul>
           </div>
         </div>
@@ -260,13 +260,13 @@ const RenderUpsellPage: React.FC = () => {
                 <p className="text-gray-500 text-sm">V-Ray + D5 Render (2 Courses)</p>
               </div>
               <div className="text-right">
-                <span className="text-gray-400 text-lg line-through mr-2">€{FRONT_END_ORIGINAL_PRICE}</span>
-                <span className="text-4xl font-display font-black text-gray-900">€{FRONT_END_PRICE}</span>
+                <span className="text-gray-400 text-lg line-through mr-2">﷼{FRONT_END_ORIGINAL_PRICE}</span>
+                <span className="text-4xl font-display font-black text-gray-900">﷼{FRONT_END_PRICE}</span>
               </div>
             </div>
             <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2">
               <Zap size={14} className="text-emerald-500" />
-              <span className="text-sm font-semibold text-emerald-700">You save €{FRONT_END_ORIGINAL_PRICE - FRONT_END_PRICE} — that's {Math.round((1 - FRONT_END_PRICE / FRONT_END_ORIGINAL_PRICE) * 100)}% off!</span>
+              <span className="text-sm font-semibold text-emerald-700">You save ﷼{FRONT_END_ORIGINAL_PRICE - FRONT_END_PRICE} — that's {Math.round((1 - FRONT_END_PRICE / FRONT_END_ORIGINAL_PRICE) * 100)}% off!</span>
             </div>
           </div>
         </div>

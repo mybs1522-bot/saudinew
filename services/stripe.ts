@@ -10,7 +10,7 @@ export const stripePromise = loadStripe(
   'pk_live_51PRJCsGGsoQTkhyv6OrT4zvnaaB5Y0MSSkTXi0ytj33oygsfW3dcu6aOFa9q3dr2mXYTCJErnFQJcOcyuDAsQd4B00lIAdclbB'
 );
 
-export const createPaymentIntent = async (email: string, amount: string = '€9'): Promise<{clientSecret: string, customerId: string}> => {
+export const createPaymentIntent = async (email: string, amount: string = '﷼40'): Promise<{clientSecret: string, customerId: string}> => {
   let res: Response;
   try {
     res = await fetch(`${SUPABASE_URL}/functions/v1/create-payment-intent`, {
@@ -20,7 +20,7 @@ export const createPaymentIntent = async (email: string, amount: string = '€9'
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         apikey: SUPABASE_ANON_KEY,
       },
-      body: JSON.stringify({ email, amount, currency: 'eur' }),
+      body: JSON.stringify({ email, amount, currency: 'sar' }),
     });
   } catch (netErr) {
     console.error('[Stripe] Network error calling edge function:', netErr);
@@ -45,7 +45,7 @@ export const createPaymentIntent = async (email: string, amount: string = '€9'
   return { clientSecret: data.clientSecret, customerId: data.customerId };
 };
 
-export const chargeSavedCardUpsell = async (customerId: string, amount: string = '€27', paymentMethodId?: string, paymentIntentId?: string): Promise<boolean> => {
+export const chargeSavedCardUpsell = async (customerId: string, amount: string = '﷼100', paymentMethodId?: string, paymentIntentId?: string): Promise<boolean> => {
   let res: Response;
   try {
     res = await fetch(`${SUPABASE_URL}/functions/v1/charge-saved-card-upsell`, {
@@ -55,7 +55,7 @@ export const chargeSavedCardUpsell = async (customerId: string, amount: string =
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         apikey: SUPABASE_ANON_KEY,
       },
-      body: JSON.stringify({ customerId, amount, paymentMethodId, paymentIntentId, currency: 'eur' }),
+      body: JSON.stringify({ customerId, amount, paymentMethodId, paymentIntentId, currency: 'sar' }),
     });
   } catch (netErr) {
     console.error('[Stripe] Network error calling edge function:', netErr);
@@ -85,7 +85,7 @@ export const sendAccessEmail = async (email: string): Promise<void> => {
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         apikey: SUPABASE_ANON_KEY,
       },
-      body: JSON.stringify({ email, currencySymbol: '€' }),
+      body: JSON.stringify({ email, currencySymbol: '﷼' }),
     });
   } catch (e) {
     console.error('[sendAccessEmail] failed (non-blocking):', e);

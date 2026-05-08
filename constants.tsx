@@ -25,7 +25,7 @@ const RAW_COURSES: Course[] = [
     learningPoints: [
       'Master realistic sunlight, night lighting & shadows',
       'Create materials that look like real wood, glass & stone',
-      'Produce beauty shots that sell €5,000 projects'
+      'Produce beauty shots that sell SAR 5,000 projects'
     ],
     workflowImpact: 'Sell your design before it exists.'
   },
@@ -237,13 +237,13 @@ export const FRONT_END_COURSES = COURSES.filter(c => FRONT_END_IDS.includes(c.id
 // ─── UPSELL: Everything else ───
 export const UPSELL_COURSES = COURSES.filter(c => !FRONT_END_IDS.includes(c.id));
 
-export const FRONT_END_PRICE = 9;
-export const FRONT_END_ORIGINAL_PRICE = 99;
-export const UPSELL_PRICE = 27;
-export const UPSELL_ORIGINAL_PRICE = 199;
-export const UPSELL2_PRICE = 36;
-export const UPSELL2_ORIGINAL_PRICE = 99;
-export const DOWNSELL_BOOKS_PRICE = 12;
+export const FRONT_END_PRICE = 40;
+export const FRONT_END_ORIGINAL_PRICE = 199;
+export const UPSELL_PRICE = 100;
+export const UPSELL_ORIGINAL_PRICE = 750;
+export const UPSELL2_PRICE = 135;
+export const UPSELL2_ORIGINAL_PRICE = 370;
+export const DOWNSELL_BOOKS_PRICE = 45;
 
 export const BUNDLE_PRICE = FRONT_END_PRICE;
 export const BUNDLE_ORIGINAL_PRICE = FRONT_END_ORIGINAL_PRICE;
@@ -353,8 +353,8 @@ export const PRICING_PLANS = [
     id: 'lifetime-basic',
     duration: 'Lifetime Access',
     period: 'One-time payment',
-    price: '€9',
-    originalPrice: '€99',
+    price: '﷼40',
+    originalPrice: '﷼199',
     label: 'Best Value'
   }
 ];
@@ -364,7 +364,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'James Carter',
     role: 'Senior Architect',
     location: 'New York, USA',
-    content: 'Having SketchUp, V-Ray and D5 Render in one bundle changed how our entire studio works. We model, render, and present — all from this €9 course.'
+    content: 'Having SketchUp, V-Ray and D5 Render in one bundle changed how our entire studio works. We model, render, and present — all from this SAR 40 course.'
   },
   {
     name: 'Sophie Laurent',
@@ -388,7 +388,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Olivia Brooks',
     role: 'Interior Designer',
     location: 'Sydney, Australia',
-    content: 'I can model a room in SketchUp, render it in V-Ray, and show 10 variations in D5 — all in the time it used to take for one basic drawing. Best €9 ever.'
+    content: 'I can model a room in SketchUp, render it in V-Ray, and show 10 variations in D5 — all in the time it used to take for one basic drawing. Best SAR 40 ever.'
   },
   {
     name: 'Marco Rossi',
@@ -400,7 +400,7 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "What exactly do I get for €9?",
+    question: "What exactly do I get for SAR 40?",
     answer: "You get 3 complete courses: SketchUp Pro (3D modeling), V-Ray Photorealism (beauty shots), and D5 Render AI (real-time AI rendering). Plus 10,000+ textures, 2,000+ 3D models, all software links, a certified diploma, and 24/7 team support. Lifetime access."
   },
   {

@@ -11,59 +11,8 @@ import type { Appearance } from "@stripe/stripe-js";
 import { stripePromise, createPaymentIntent, FALLBACK_STRIPE_LINK, sendAccessEmail } from "@/services/stripe";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { FaPaypal } from "react-icons/fa";
 import { Lock, ShieldCheck, Loader2 } from "lucide-react";
 
-const PAYPAL_CLIENT_ID = 'AWfIxiBeqQ5trh_bHZddIyMxwiXLEfmX0hKQdZfP0SxiupVbbT07-Z9PFihDwcblTUJqF79zs3y8f0eu';
-
-function PayPalButton({ email, onSuccess, amount }: { email: string; onSuccess: () => void; amount: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [ppReady, setPpReady] = useState(!!(window as any).paypal);
-  const [ppError, setPpError] = useState('');
-
-  useEffect(() => {
-    if (!PAYPAL_CLIENT_ID) { setPpError('not-configured'); return; }
-    if ((window as any).paypal) { setPpReady(true); return; }
-    const s = document.createElement('script');
-    s.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=EUR`;
-    s.onload = () => setPpReady(true);
-    s.onerror = () => setPpError('load-failed');
-    document.head.appendChild(s);
-  }, []);
-
-  useEffect(() => {
-    if (!ppReady || !containerRef.current) return;
-    containerRef.current.innerHTML = '';
-    const amountVal = amount.replace(/[^\d.]/g, '');
-    (window as any).paypal.Buttons({
-      fundingSource: (window as any).paypal.FUNDING.PAYPAL,
-      style: { layout: 'vertical', color: 'blue', shape: 'rect', label: 'paypal', height: 52 },
-      createOrder: (_: any, actions: any) =>
-        actions.order.create({
-          purchase_units: [{ amount: { value: amountVal }, description: 'Avada Design Bundle – All Courses' }],
-          ...(email ? { payer: { email_address: email } } : {}),
-        }),
-      onApprove: async (_: any, actions: any) => { await actions.order.capture(); if ((window as any).fbq) (window as any).fbq('track', 'Purchase', { value: 49, currency: 'EUR' }); onSuccess(); },
-      onError: (e: any) => console.error('[PayPal]', e),
-    }).render(containerRef.current);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ppReady]);
-
-  if (ppError === 'not-configured') return (
-    <div className="w-full py-3.5 bg-[#003087] rounded-xl flex items-center justify-center gap-2.5 opacity-40 cursor-not-allowed select-none">
-      <FaPaypal size={22} className="text-white" />
-      <span className="text-white font-bold text-base">PayPal — Client ID needed</span>
-    </div>
-  );
-
-  if (ppError === 'load-failed') return null;
-
-  if (!ppReady) return (
-    <div className="w-full h-[52px] bg-[#003087]/10 rounded-xl animate-pulse" />
-  );
-
-  return <div ref={containerRef} className="w-full" />;
-}
 
 const appearance: Appearance = {
   theme: "stripe",
@@ -138,7 +87,7 @@ function CheckoutForm({ email, onSuccess, onBack, amount }: CheckoutFormProps) {
       setIsLoading(false);
     } else if (paymentIntent?.status === "succeeded") {
       const numericAmount = parseInt(amount.replace(/[^0-9]/g, ''), 10) || 9;
-      if ((window as any).fbq) (window as any).fbq('track', 'Purchase', { value: numericAmount, currency: 'EUR' });
+      if ((window as any).fbq) (window as any).fbq('track', 'Purchase', { value: numericAmount, currency: 'SAR' });
       // Extract the payment method ID from the confirmed intent so upsell pages
       // can charge it directly without waiting for Stripe's async card-save flow.
       const paymentMethodId = typeof paymentIntent.payment_method === 'string'
@@ -192,16 +141,6 @@ function CheckoutForm({ email, onSuccess, onBack, amount }: CheckoutFormProps) {
         {isLoading ? <><Loader2 size={18} className="animate-spin" /> Processing…</> : `Pay ${amount} · Get Instant Access`}
       </button>
 
-      {/* PayPal — hidden once user starts typing card number */}
-      <div className={`transition-all duration-300 overflow-hidden ${cardTyped ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-24 opacity-100'}`}>
-        <div className="flex items-center gap-3 text-gray-600 mb-3">
-          <hr className="flex-grow border-gray-300" />
-          <span className="text-xs font-bold whitespace-nowrap text-gray-400">or pay with</span>
-          <hr className="flex-grow border-gray-300" />
-        </div>
-        <PayPalButton email={email} onSuccess={onSuccess} amount={amount} />
-      </div>
-
       <div className="flex items-center justify-center gap-4 text-[10px] text-gray-400 font-medium uppercase tracking-wide">
         <span className="flex items-center gap-1"><Lock size={10} /> SSL Secured</span>
         <span>•</span>
@@ -225,7 +164,7 @@ export default function ModernPaymentForm({
   email,
   onSuccess,
   onBack,
-  amount = "€9",
+  amount = "﷼40",
   bare = false,
 }: ModernPaymentFormProps) {
   const wrap = (content: React.ReactNode) =>

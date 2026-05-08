@@ -60,7 +60,7 @@ const OnetimePage: React.FC = () => {
     if (customerId) {
       setIsProcessingUpSell(true);
       try {
-        await chargeSavedCardUpsell(customerId, `€${UPSELL_PRICE}`, paymentMethodId, paymentIntentId);
+        await chargeSavedCardUpsell(customerId, `﷼${UPSELL_PRICE}`, paymentMethodId, paymentIntentId);
         handleSuccess();
       } catch (err) {
         console.error("One-click upsell failed", err);
@@ -125,13 +125,13 @@ const OnetimePage: React.FC = () => {
                 <p className="text-gray-500 text-sm">9 Additional Premium Courses</p>
               </div>
               <div className="text-right">
-                <span className="text-gray-400 text-lg line-through mr-2">€{UPSELL_ORIGINAL_PRICE}</span>
-                <span className="text-4xl font-display font-black text-gray-900">€{UPSELL_PRICE}</span>
+                <span className="text-gray-400 text-lg line-through mr-2">﷼{UPSELL_ORIGINAL_PRICE}</span>
+                <span className="text-4xl font-display font-black text-gray-900">﷼{UPSELL_PRICE}</span>
               </div>
             </div>
             <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2">
               <Zap size={14} className="text-emerald-500" />
-              <span className="text-sm font-semibold text-emerald-700">You save €{UPSELL_ORIGINAL_PRICE - UPSELL_PRICE} — that's 86% off!</span>
+              <span className="text-sm font-semibold text-emerald-700">You save ﷼{UPSELL_ORIGINAL_PRICE - UPSELL_PRICE} — that's 86% off!</span>
             </div>
           </div>
         </div>
@@ -353,7 +353,7 @@ const OnetimePage: React.FC = () => {
             <button onClick={() => setShowPayment(false)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><X size={20}/></button>
             <div className="flex items-center justify-between mb-4 mt-2">
               <h3 className="text-lg font-bold text-gray-900">Complete Your Upgrade</h3>
-              <div className="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full">€{UPSELL_PRICE}</div>
+              <div className="bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full">﷼{UPSELL_PRICE}</div>
             </div>
             <label className="block text-sm font-bold text-gray-900 mb-1.5">Email</label>
             <div className="relative mb-3">
@@ -366,7 +366,7 @@ const OnetimePage: React.FC = () => {
                 className="w-full pl-10 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:outline-none transition-all"
               />
             </div>
-            <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`€${UPSELL_PRICE}`} />
+            <ModernPaymentForm bare email={email} onSuccess={handleSuccess} amount={`﷼${UPSELL_PRICE}`} />
           </div>
         </div>
       )}
@@ -377,7 +377,7 @@ const OnetimePage: React.FC = () => {
             <button onClick={() => setIsConfirmingSkip(false)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><X size={20}/></button>
             <h4 className="text-red-700 font-bold text-2xl mb-2 mt-4">Are you sure?</h4>
             <p className="text-gray-700 text-base mb-6">
-              This 86% discount will not be available again. You can still buy this later, but it will be at the full regular price (€${UPSELL_ORIGINAL_PRICE}).
+              This 86% discount will not be available again. You can still buy this later, but it will be at the full regular price (﷼${UPSELL_ORIGINAL_PRICE}).
             </p>
             <div className="space-y-3">
               <button

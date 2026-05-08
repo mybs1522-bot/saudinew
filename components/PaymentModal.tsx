@@ -118,12 +118,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, ini
     setIsLoading(true);
 
     try {
-      if (selectedPlan.price === '€9') {
+      if (selectedPlan.price === 'SAR 9') {
          await submitPhoneNumber('', selectedPlan.id);
          window.location.href = 'https://www.avada.space/checkout';
          return;
       }
-      if (selectedPlan.price === '€99') {
+      if (selectedPlan.price === 'SAR 99') {
          await submitPhoneNumber('', selectedPlan.id);
          window.location.href = 'https://www.avada.space/checkout-now';
          return;
